@@ -1,0 +1,64 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+*{box-sizing:border-box;margin:0}
+body{font:14px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#1e1e1e;color:#dcddde;width:1600px;height:900px;padding:28px}
+.win{display:flex;height:100%;border-radius:10px;overflow:hidden;box-shadow:0 10px 40px #0008;border:1px solid #333}
+.side{width:270px;background:#262626;padding:14px 10px;border-right:1px solid #333}
+.side h4{font-size:11px;letter-spacing:.08em;color:#888;margin:4px 8px 10px;text-transform:uppercase}
+.f{padding:5px 10px;border-radius:5px;color:#bbb;display:flex;justify-content:space-between}
+.f.d{color:#999}.f.sel{background:#3a3a3a;color:#fff}
+.tag{font-size:10px;color:#9a9a9a;border:1px solid #555;border-radius:4px;padding:0 5px}
+.tag.h{color:#e5a07a;border-color:#a9694a}
+.panes{flex:1;display:flex}
+.pane{flex:1;display:flex;flex-direction:column;background:#1e1e1e}
+.pane+.pane{border-left:1px solid #333}
+.tab{height:40px;display:flex;align-items:center;justify-content:space-between;padding:0 16px;background:#262626;border-bottom:1px solid #333;color:#ddd}
+.btn{font-size:12px;color:#aaa;border:1px solid #444;border-radius:5px;padding:3px 9px}
+.label{position:relative;margin:14px 16px 0;font-size:12px;color:#e5a07a;font-weight:600;letter-spacing:.04em;text-transform:uppercase}
+.body{flex:1;margin:10px 16px 16px;border-radius:6px;overflow:hidden}
+.page{background:#fff;color:#222;padding:26px 30px;height:100%}
+.page h1{font-size:24px;margin-bottom:4px}.page p{color:#666;margin-bottom:18px}
+.cards{display:flex;gap:12px;margin-bottom:20px}
+.card{flex:1;background:#f4f6fb;border-radius:8px;padding:12px}
+.card b{display:block;font-size:22px;color:#2b59c3}.card span{font-size:12px;color:#777}
+.bars{display:flex;align-items:flex-end;gap:14px;height:190px;border-bottom:2px solid #ddd;padding:0 8px}
+.bar{flex:1;background:linear-gradient(#5b8def,#2b59c3);border-radius:4px 4px 0 0;position:relative}
+.bar i{position:absolute;bottom:-22px;left:0;right:0;text-align:center;font-style:normal;font-size:12px;color:#777}
+.code{background:#1a1a1a;height:100%;padding:18px 20px;font:13.5px/1.65 Menlo,monospace;color:#ccc;white-space:pre}
+.t{color:#e06c75}.a{color:#d19a66}.s{color:#98c379}.c{color:#7f848e}
+</style></head><body><div class="win">
+<div class="side"><h4>Vault</h4>
+<div class="f d">▾ Projects</div>
+<div class="f">&nbsp;&nbsp;&nbsp;Robot notes</div>
+<div class="f sel">&nbsp;&nbsp;&nbsp;battery-report <span class="tag h">HTML</span></div>
+<div class="f">&nbsp;&nbsp;&nbsp;wiring-diagram <span class="tag h">HTML</span></div>
+<div class="f">&nbsp;&nbsp;&nbsp;Weekly log</div>
+<div class="f">&nbsp;&nbsp;&nbsp;datasheet <span class="tag">PDF</span></div>
+</div>
+<div class="panes">
+<div class="pane"><div class="tab">battery-report<span class="btn">✎ Edit</span></div>
+<div class="label">Reading view — the rendered page</div>
+<div class="body"><div class="page"><h1>Battery report</h1><p>Test run, 4S Li-ion pack</p>
+<div class="cards"><div class="card"><b>16.4 V</b><span>start voltage</span></div><div class="card"><b>2.1 A</b><span>avg current</span></div><div class="card"><b>47 min</b><span>runtime</span></div></div>
+<div class="bars"><div class="bar" style="height:95%"><i>0 m</i></div><div class="bar" style="height:86%"><i>10 m</i></div><div class="bar" style="height:78%"><i>20 m</i></div><div class="bar" style="height:69%"><i>30 m</i></div><div class="bar" style="height:55%"><i>40 m</i></div><div class="bar" style="height:38%"><i>47 m</i></div></div>
+</div></div></div>
+<div class="pane"><div class="tab">battery-report<span class="btn">📖 Read</span></div>
+<div class="label">Editing view — the HTML code</div>
+<div class="body"><div class="code"><span class="c">&lt;!-- battery-report.html --&gt;</span>
+<span class="t">&lt;h1&gt;</span>Battery report<span class="t">&lt;/h1&gt;</span>
+<span class="t">&lt;p&gt;</span>Test run, 4S Li-ion pack<span class="t">&lt;/p&gt;</span>
+
+<span class="t">&lt;div</span> <span class="a">class</span>=<span class="s">"cards"</span><span class="t">&gt;</span>
+  <span class="t">&lt;div</span> <span class="a">class</span>=<span class="s">"card"</span><span class="t">&gt;</span>
+    <span class="t">&lt;b&gt;</span>16.4 V<span class="t">&lt;/b&gt;</span>
+    <span class="t">&lt;span&gt;</span>start voltage<span class="t">&lt;/span&gt;</span>
+  <span class="t">&lt;/div&gt;</span>
+  <span class="c">&lt;!-- ... --&gt;</span>
+<span class="t">&lt;/div&gt;</span>
+
+<span class="t">&lt;div</span> <span class="a">class</span>=<span class="s">"bars"</span><span class="t">&gt;</span>
+  <span class="t">&lt;div</span> <span class="a">class</span>=<span class="s">"bar"</span> <span class="a">style</span>=<span class="s">"height:95%"</span><span class="t">&gt;</span>
+  <span class="c">&lt;!-- ... --&gt;</span>
+<span class="t">&lt;/div&gt;</span>
+
+<span class="t">&lt;script</span> <span class="a">src</span>=<span class="s">"chart.js"</span><span class="t">&gt;&lt;/script&gt;</span></div></div></div>
+</div></div></body></html>

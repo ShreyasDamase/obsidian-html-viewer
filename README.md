@@ -2,6 +2,20 @@
 
 Open `.html` and `.htm` files right inside your vault. Read the rendered page, edit the code, and embed pages in your notes.
 
+![An HTML file open in Obsidian: the rendered page in Reading view, and its code in Editing view](docs/preview.png)
+
+*Example: an HTML report in a vault. Left: Reading view shows the page. Right: Editing view shows the code. (Illustration.)*
+
+## How it works
+
+![How HTML Read & Edit works](docs/how-it-works.png)
+
+1. Obsidian normally hides `.html` and `.htm` files. The plugin registers both, so they appear in the file explorer.
+2. When you open one, the page is drawn inside a sandboxed iframe. Scripts on the page can run (if allowed), but the page cannot touch your vault or Obsidian.
+3. Relative links (images, CSS, JS) are pointed at the HTML file's own folder, so files saved next to it load.
+4. The pencil button switches between the rendered page and the code. You choose in the settings whether the code opens in Obsidian's own editor (**Note editor**) or in a separate tab with a plain code box (**HTML view**).
+5. `![[page.html]]` in a note shows the page inline.
+
 ## Features
 
 - HTML files show up in the file explorer and open with one click.
