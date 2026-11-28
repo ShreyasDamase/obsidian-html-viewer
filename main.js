@@ -165,17 +165,6 @@ module.exports = class HtmlReadEditPlugin extends Plugin {
     }
   }
 
-  // Apply a change that needs the plugin to start again (switching between the two modes).
-  async reloadSelf() {
-    const plugins = this.app.plugins;
-    const id = this.manifest.id;
-    if (plugins && typeof plugins.disablePlugin === 'function' && typeof plugins.enablePlugin === 'function') {
-      await plugins.disablePlugin(id);
-      await plugins.enablePlugin(id);
-    } else {
-      new Notice('Reload Obsidian to apply the new setting.');
-    }
-  }
 
   /* "note" mode: .html files open in Obsidian's note view. */
   setupNoteMode() {
@@ -280,7 +269,7 @@ class HtmlReadEditSettingTab extends PluginSettingTab {
     new Setting(containerEl)
       .setName('Open HTML files with')
       .setDesc('Note editor: HTML files behave like notes. Reading view shows the page, Editing view shows the code in Obsidian\'s editor. '
-        + 'HTML view: a separate tab with a page preview and a plain code box that saves as you type. Changing this reloads the plugin.')
+        + 'HTML view: a separate tab with a page preview and a plain code box that saves as you type. Takes effect after reloading Obsidian.')
       .addDropdown((d) => d
         .addOption('note', 'Note editor')
         .addOption('custom', 'HTML view')
@@ -288,7 +277,7 @@ class HtmlReadEditSettingTab extends PluginSettingTab {
         .onChange(async (v) => {
           s.viewMode = v;
           await this.plugin.saveSettings();
-          await this.plugin.reloadSelf();
+          new Notice('HTML Read & Edit: reload Obsidian, or turn the plugin off and on, to apply.');
         }));
 
     new Setting(containerEl)
