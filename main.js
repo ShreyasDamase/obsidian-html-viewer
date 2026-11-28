@@ -1,7 +1,7 @@
-/* HTML Read & Edit
+/* HTML Read and Edit
  * Open .html / .htm files inside Obsidian: a rendered page to read, the code to edit.
  *
- * Two ways to show the files (Settings -> HTML Read & Edit -> "Open HTML files with"):
+ * Two ways to show the files (Settings -> HTML Read and Edit -> "Open HTML files with"):
  *  - "note":   Obsidian's own note editor. Reading view shows the page, Editing view
  *              shows the code in Obsidian's editor (Source mode).
  *  - "custom": a dedicated HTML tab. Preview shows the page, the pencil button switches
@@ -160,7 +160,7 @@ module.exports = class HtmlReadEditPlugin extends Plugin {
       try { this.registerExtensions([ext], viewType); } catch (e) { failed.push('.' + ext); }
     }
     if (failed.length) {
-      new Notice('HTML Read & Edit: ' + failed.join(', ') + ' is already handled by another plugin. Turn that plugin off and reload.');
+      new Notice('HTML Read and Edit: ' + failed.join(', ') + ' is already handled by another plugin. Turn that plugin off and reload.');
     }
   }
 
@@ -276,7 +276,7 @@ class HtmlReadEditSettingTab extends PluginSettingTab {
         .onChange(async (v) => {
           s.viewMode = v;
           await this.plugin.saveSettings();
-          new Notice('HTML Read & Edit: reload Obsidian, or turn the plugin off and on, to apply.');
+          new Notice('HTML Read and Edit: reload Obsidian, or turn the plugin off and on, to apply.');
         }));
 
     new Setting(containerEl)

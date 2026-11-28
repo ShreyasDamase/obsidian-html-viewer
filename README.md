@@ -1,6 +1,6 @@
 <div align="center">
 
-# 🌐 HTML Read & Edit
+# 🌐 HTML Read and Edit
 
 **Open `.html` files right inside your vault. Read the rendered page, edit the code, embed it in your notes.**
 
@@ -17,7 +17,7 @@
 
 ## ✨ Why
 
-Obsidian hides `.html` files. But HTML is where a lot of rich content lives: drawings, dashboards, charts, reports, interactive calculators, exported pages. **HTML Read & Edit** makes them first-class files in your vault:
+Obsidian hides `.html` files. But HTML is where a lot of rich content lives: drawings, dashboards, charts, reports, interactive calculators, exported pages. **HTML Read and Edit** makes them first-class files in your vault:
 
 | | |
 | --- | --- |
@@ -33,7 +33,7 @@ Obsidian hides `.html` files. But HTML is where a lot of rich content lives: dra
 
 ## ⚙️ How it works
 
-![How HTML Read & Edit works](docs/how-it-works.png)
+![How HTML Read and Edit works](docs/how-it-works.png)
 
 1. The plugin registers `.html` and `.htm`, so Obsidian lists and opens them.
 2. Opening one draws the page inside a **sandboxed iframe**. Scripts can run (if you allow it), but the page can't reach your vault or Obsidian.
@@ -54,7 +54,7 @@ Obsidian hides `.html` files. But HTML is where a lot of rich content lives: dra
 
 ## 📦 Install
 
-**From Community plugins:** Settings → Community plugins → Browse → search **"HTML Read & Edit"** → Install → Enable.
+**From Community plugins:** Settings → Community plugins → Browse → search **"HTML Read and Edit"** → Install → Enable.
 
 **By hand:** download `main.js`, `manifest.json` and `styles.css` from the [latest release](https://github.com/ShreyasDamase/obsidian-html-viewer/releases/latest) into `<vault>/.obsidian/plugins/html-read-edit/`, then enable it under Settings → Community plugins.
 
