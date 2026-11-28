@@ -1,51 +1,80 @@
-# HTML Read & Edit
+<div align="center">
 
-Open `.html` and `.htm` files right inside your vault. Read the rendered page, edit the code, and embed pages in your notes.
+# 🌐 HTML Read & Edit
 
-![An HTML file open in Obsidian: the rendered page in Reading view, and its code in Editing view](docs/preview.png)
+**Open `.html` files right inside your vault. Read the rendered page, edit the code, embed it in your notes.**
 
-*Example: an HTML report in a vault. Left: Reading view shows the page. Right: Editing view shows the code. (Illustration.)*
+[![Release](https://img.shields.io/github/v/release/ShreyasDamase/obsidian-html-viewer?style=flat-square&color=7a5af8)](https://github.com/ShreyasDamase/obsidian-html-viewer/releases/latest)
+[![License: MIT](https://img.shields.io/badge/license-MIT-2b59c3?style=flat-square)](LICENSE)
+![Desktop and mobile](https://img.shields.io/badge/works%20on-desktop%20%26%20mobile-2f9e6f?style=flat-square)
 
-## How it works
+</div>
+
+![A technical drawing made in HTML, open in an Obsidian vault](docs/drawing.png)
+
+<p align="center"><i>A full engineering drawing (front, side, top and isometric views, all SVG + JS) living in the vault next to the notes that explain it.</i></p>
+
+---
+
+## ✨ Why
+
+Obsidian hides `.html` files. But HTML is where a lot of rich content lives: drawings, dashboards, charts, reports, interactive calculators, exported pages. **HTML Read & Edit** makes them first-class files in your vault:
+
+| | |
+| --- | --- |
+| 📂 **See them** | `.html` and `.htm` files appear in the file explorer next to your notes. |
+| 📖 **Read them** | One click shows the real rendered page: styles, SVG, charts, scripts. |
+| ✏️ **Edit them** | The pencil button flips to the code. Flip back to see your change. |
+| 🧩 **Embed them** | `![[page.html]]` in any note shows the page inline. |
+| 🔒 **Stay safe** | Every page runs in a sandbox and cannot touch your vault. |
+
+## 📸 Read and edit, side by side
+
+![Reading view shows the rendered page, Editing view shows the HTML code](docs/preview.png)
+
+## ⚙️ How it works
 
 ![How HTML Read & Edit works](docs/how-it-works.png)
 
-1. Obsidian normally hides `.html` and `.htm` files. The plugin registers both, so they appear in the file explorer.
-2. When you open one, the page is drawn inside a sandboxed iframe. Scripts on the page can run (if allowed), but the page cannot touch your vault or Obsidian.
-3. Relative links (images, CSS, JS) are pointed at the HTML file's own folder, so files saved next to it load.
-4. The pencil button switches between the rendered page and the code. You choose in the settings whether the code opens in Obsidian's own editor (**Note editor**) or in a separate tab with a plain code box (**HTML view**).
+1. The plugin registers `.html` and `.htm`, so Obsidian lists and opens them.
+2. Opening one draws the page inside a **sandboxed iframe**. Scripts can run (if you allow it), but the page can't reach your vault or Obsidian.
+3. Relative links (images, CSS, JS) point at the HTML file's own folder, so files saved next to it just work.
+4. The pencil button switches between the page and the code. Pick where the code opens in the settings:
+   - **Note editor** *(default)*: Obsidian's own editor, with search, undo and your shortcuts.
+   - **HTML view**: a separate tab with a plain code box that saves as you type, plus a *Toggle preview / source* command.
 5. `![[page.html]]` in a note shows the page inline.
 
-## Features
-
-- HTML files show up in the file explorer and open with one click.
-- **Read:** the page is drawn in a sandboxed frame, with its styles, images and (optionally) scripts. Images, CSS and JS files next to the HTML file load too.
-- **Edit:** switch to the code with the pencil button.
-- **Embed:** `![[page.html]]` inside a note shows the page inline.
-
-## Settings
+## 🛠️ Settings
 
 | Setting | What it does |
 | --- | --- |
-| Open HTML files with | **Note editor** (default): HTML files behave like notes. Reading view shows the page, Editing view shows the code in Obsidian's own editor. **HTML view**: a separate tab with a page preview and a plain code box that saves as you type, plus a *Toggle preview / source* command. Reload Obsidian after changing this. |
-| Open files in | Show the rendered page or the code first. |
-| Run scripts in pages | Let JavaScript in HTML files run (on by default). Pages always run in a sandbox and cannot reach your vault. |
-| Embed height | Height in pixels of `![[page.html]]` embeds (default 600). |
+| **Open HTML files with** | *Note editor* or *HTML view* (see above). Reload Obsidian after changing it. |
+| **Open files in** | Show the rendered page or the code first. |
+| **Run scripts in pages** | Let JavaScript in HTML files run. On by default. |
+| **Embed height** | Height in pixels of `![[page.html]]` embeds. Default 600. |
 
-## Install
+## 📦 Install
 
-**From Community plugins** (once it is published): Settings → Community plugins → Browse → search "HTML Read & Edit".
+**From Community plugins:** Settings → Community plugins → Browse → search **"HTML Read & Edit"** → Install → Enable.
 
-**By hand:** download `main.js`, `manifest.json` and `styles.css` from the latest release into `<vault>/.obsidian/plugins/html-read-edit/`, then switch the plugin on under Settings → Community plugins.
+**By hand:** download `main.js`, `manifest.json` and `styles.css` from the [latest release](https://github.com/ShreyasDamase/obsidian-html-viewer/releases/latest) into `<vault>/.obsidian/plugins/html-read-edit/`, then enable it under Settings → Community plugins.
 
-Only one plugin can handle `.html` files at a time. If another HTML plugin is on, turn it off.
+> [!NOTE]
+> Only one plugin can handle `.html` files at a time. If another HTML plugin is on, turn it off and reload.
 
-## Security, network use and privacy
+## 💡 Ideas for what to put in your vault
 
-- HTML pages are shown in a sandboxed iframe. They cannot read your vault or call Obsidian. Turn off *Run scripts in pages* for files you don't trust.
-- The plugin itself makes no network requests and collects no data. It has no ads and no telemetry.
-- An HTML page you open may load images, fonts or scripts from the internet if its own code links to them, the same as opening it in a browser.
+- Engineering drawings and diagrams made with SVG
+- Charts and dashboards (Chart.js, D3, Plotly) next to the notes that explain them
+- Saved web pages and exported reports
+- Small interactive tools: calculators, converters, checklists
 
-## License
+## 🔒 Security, network use and privacy
 
-MIT
+- HTML pages are shown in a sandboxed iframe. They cannot read your vault or call Obsidian. Turn off **Run scripts in pages** for files you don't trust.
+- The plugin itself makes **no network requests** and collects **no data**. No ads, no telemetry.
+- A page you open may load images, fonts or scripts from the internet if its own code links to them, the same as opening it in a browser.
+
+## 📄 License
+
+[MIT](LICENSE) © Shreyas Damase
