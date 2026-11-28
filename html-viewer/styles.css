@@ -1,6 +1,0 @@
-/* Reading mode of an .html file: show the page edge to edge */
-.markdown-preview-view.html-viewer-page { padding: 0; }
-.markdown-preview-view.html-viewer-page .markdown-preview-sizer { max-width: none !important; width: 100% !important; padding: 0 !important; margin: 0 !important; }
-.markdown-preview-view.html-viewer-page .markdown-preview-pusher { display: none; }
-.html-viewer-page-frame { display: block; width: 100%; height: calc(100vh - 110px); border: 0; background: #fff; }
-.html-viewer-embed { display: block; width: 100%; height: 600px; border: 1px solid var(--background-modifier-border); background: #fff; }

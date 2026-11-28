@@ -1,0 +1,19 @@
+/* ---- Note editor mode: Reading view of an .html file shows the page edge to edge ---- */
+.markdown-preview-view.html-read-edit-page { padding: 0; }
+.markdown-preview-view.html-read-edit-page .markdown-preview-sizer { max-width: none !important; width: 100% !important; padding: 0 !important; margin: 0 !important; }
+.markdown-preview-view.html-read-edit-page .markdown-preview-pusher { display: none; }
+.html-read-edit-page-frame { display: block; width: 100%; height: calc(100vh - 110px); border: 0; background: #fff; }
+
+/* ---- HTML view mode ---- */
+.html-read-edit-view.view-content { padding: 0; overflow: hidden; display: flex; flex-direction: column; }
+.html-read-edit-frame { flex: 1 1 auto; width: 100%; height: 100%; border: 0; background: #fff; display: block; }
+.html-read-edit-source {
+  flex: 1 1 auto; width: 100%; height: 100%; resize: none; border: 0; outline: none; box-shadow: none;
+  padding: 16px 24px; border-radius: 0;
+  font-family: var(--font-monospace); font-size: var(--code-size, 13px); line-height: 1.5; tab-size: 2;
+  background: var(--background-primary); color: var(--text-normal); white-space: pre; overflow: auto;
+}
+.html-read-edit-hidden { display: none !important; }
+
+/* ---- ![[file.html]] embeds (both modes) ---- */
+.html-read-edit-embed { display: block; width: 100%; height: var(--html-read-edit-embed-height, 600px); border: 1px solid var(--background-modifier-border); background: #fff; }
