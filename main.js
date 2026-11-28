@@ -28,10 +28,18 @@ function baseFor(app, path) {
   const url = app.vault.getResourcePath(f).split('?')[0];
   return url.slice(0, url.lastIndexOf('/') + 1);
 }
+// With a <base> tag, a link like href="#section" would point at the folder and blank the frame.
+// This small script makes in-page links scroll instead (only runs when scripts are allowed).
+const ANCHOR_FIX = '<script>document.addEventListener("click",function(e){'
+  + 'var a=e.target&&e.target.closest?e.target.closest(\'a[href^="#"]\'):null;if(!a)return;e.preventDefault();'
+  + 'var id=decodeURIComponent(a.getAttribute("href").slice(1));'
+  + 'var t=id?(document.getElementById(id)||document.getElementsByName(id)[0]):null;'
+  + 'if(t){t.scrollIntoView({block:"start"});}else if(!id){window.scrollTo(0,0);}},true);</script>';
+
 function withBase(html, base) {
-  if (!base || /<base\s/i.test(html)) return html;
-  const tag = '<base href="' + base + '">';
-  return /<head[^>]*>/i.test(html) ? html.replace(/<head[^>]*>/i, (m) => m + tag) : tag + html;
+  let inject = ANCHOR_FIX;
+  if (base && !/<base\s/i.test(html)) inject = '<base href="' + base + '">' + inject;
+  return /<head[^>]*>/i.test(html) ? html.replace(/<head[^>]*>/i, (m) => m + inject) : inject + html;
 }
 
 
