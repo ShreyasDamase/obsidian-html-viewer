@@ -6,7 +6,6 @@
 
 [![Release](https://img.shields.io/github/v/release/ShreyasDamase/obsidian-html-viewer?style=flat-square&color=7a5af8)](https://github.com/ShreyasDamase/obsidian-html-viewer/releases/latest)
 [![License: MIT](https://img.shields.io/badge/license-MIT-2b59c3?style=flat-square)](LICENSE)
-![Desktop and mobile](https://img.shields.io/badge/works%20on-desktop%20%26%20mobile-2f9e6f?style=flat-square)
 
 </div>
 
