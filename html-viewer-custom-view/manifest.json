@@ -1,7 +1,7 @@
 {
   "id": "html-viewer-custom-view",
   "name": "HTML Viewer (custom view)",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "minAppVersion": "1.4.0",
   "description": "Open .html files as a rendered preview inside Obsidian, and embed them in notes with ![[file.html]].",
   "author": "local",

@@ -4,7 +4,20 @@
  * - Reading replaces the markdown rendering with the page itself, shown in a sandboxed iframe.
  * - ![[file.html]] inside a note shows the page inline.
  */
-const { Plugin, MarkdownView } = require('obsidian');
+const { Plugin, MarkdownView, Notice } = require('obsidian');
+
+// Register each extension on its own, so one that is already taken (for example by the
+// other HTML Viewer variant) does not stop the plugin from loading.
+function registerHtmlExtensions(plugin, viewType) {
+  const failed = [];
+  for (const ext of ['html', 'htm']) {
+    try { plugin.registerExtensions([ext], viewType); } catch (e) { failed.push('.' + ext); }
+  }
+  if (failed.length) {
+    new Notice('HTML Viewer: ' + failed.join(', ') + ' is already handled by another plugin. Turn off the other HTML viewer plugin and reload.');
+  }
+}
+
 
 const SANDBOX = 'allow-scripts allow-popups allow-popups-to-escape-sandbox';
 const isHtml = (p) => /\.html?$/i.test(p || '');
@@ -26,7 +39,7 @@ function withBase(html, base) {
 module.exports = class HtmlViewerPlugin extends Plugin {
   async onload() {
     // 1. Open .html / .htm with Obsidian's normal note view (gives the editor and the pencil toggle).
-    this.registerExtensions(['html', 'htm'], 'markdown');
+    registerHtmlExtensions(this, 'markdown');
 
     // 2. Reading mode: replace the markdown rendering with the real page.
     this.registerMarkdownPostProcessor((el, ctx) => {

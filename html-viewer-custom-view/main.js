@@ -3,7 +3,20 @@
  * - The pencil button in the tab header flips to the source (like Editing view); edits save to the file.
  * - ![[file.html]] inside a note shows the page inline.
  */
-const { Plugin, FileView, setIcon } = require('obsidian');
+const { Plugin, FileView, setIcon, Notice } = require('obsidian');
+
+// Register each extension on its own, so one that is already taken (for example by the
+// other HTML Viewer variant) does not stop the plugin from loading.
+function registerHtmlExtensions(plugin, viewType) {
+  const failed = [];
+  for (const ext of ['html', 'htm']) {
+    try { plugin.registerExtensions([ext], viewType); } catch (e) { failed.push('.' + ext); }
+  }
+  if (failed.length) {
+    new Notice('HTML Viewer: ' + failed.join(', ') + ' is already handled by another plugin. Turn off the other HTML viewer plugin and reload.');
+  }
+}
+
 
 const VIEW_TYPE = 'html-viewer';
 const SANDBOX = 'allow-scripts allow-popups allow-popups-to-escape-sandbox';
@@ -99,7 +112,7 @@ class HtmlFileView extends FileView {
 module.exports = class HtmlViewerPlugin extends Plugin {
   async onload() {
     this.registerView(VIEW_TYPE, (leaf) => new HtmlFileView(leaf));
-    this.registerExtensions(['html', 'htm'], VIEW_TYPE);
+    registerHtmlExtensions(this, VIEW_TYPE);
 
     this.addCommand({
       id: 'toggle-preview-source',
