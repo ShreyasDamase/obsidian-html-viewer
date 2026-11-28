@@ -27,7 +27,7 @@ Open `.html` and `.htm` files right inside your vault. Read the rendered page, e
 
 | Setting | What it does |
 | --- | --- |
-| Open HTML files with | **Note editor** (default): HTML files behave like notes. Reading view shows the page, Editing view shows the code in Obsidian's own editor. **HTML view**: a separate tab with a page preview and a plain code box that saves as you type, plus a *Toggle preview / source* command. |
+| Open HTML files with | **Note editor** (default): HTML files behave like notes. Reading view shows the page, Editing view shows the code in Obsidian's own editor. **HTML view**: a separate tab with a page preview and a plain code box that saves as you type, plus a *Toggle preview / source* command. Reload Obsidian after changing this. |
 | Open files in | Show the rendered page or the code first. |
 | Run scripts in pages | Let JavaScript in HTML files run (on by default). Pages always run in a sandbox and cannot reach your vault. |
 | Embed height | Height in pixels of `![[page.html]]` embeds (default 600). |
@@ -40,9 +40,11 @@ Open `.html` and `.htm` files right inside your vault. Read the rendered page, e
 
 Only one plugin can handle `.html` files at a time. If another HTML plugin is on, turn it off.
 
-## Security
+## Security, network use and privacy
 
-HTML pages are shown in a sandboxed iframe. They cannot read your vault or call Obsidian. Turn off *Run scripts in pages* for files you don't trust.
+- HTML pages are shown in a sandboxed iframe. They cannot read your vault or call Obsidian. Turn off *Run scripts in pages* for files you don't trust.
+- The plugin itself makes no network requests and collects no data. It has no ads and no telemetry.
+- An HTML page you open may load images, fonts or scripts from the internet if its own code links to them, the same as opening it in a browser.
 
 ## License
 

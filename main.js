@@ -93,22 +93,23 @@ class HtmlFileView extends FileView {
     if (!this.frame || !file) return;
     const text = await this.app.vault.read(file);
     this.frame.srcdoc = withBase(text, baseFor(this.app, file.path));
-    if (this.editor.value !== text && document.activeElement !== this.editor) {
+    if (this.editor.value !== text && this.editor.ownerDocument.activeElement !== this.editor) {
       this.editor.value = text;
       this.lastSaved = text;
     }
   }
 
   queueSave() {
-    clearTimeout(this.saveTimer);
-    this.saveTimer = setTimeout(() => this.flushSave(), 600);
+    window.clearTimeout(this.saveTimer);
+    this.saveTimer = window.setTimeout(() => this.flushSave(), 600);
   }
   async flushSave() {
-    clearTimeout(this.saveTimer);
+    window.clearTimeout(this.saveTimer);
     this.saveTimer = null;
     if (this.file && this.editor && this.lastSaved !== undefined && this.editor.value !== this.lastSaved) {
-      this.lastSaved = this.editor.value;
-      await this.app.vault.modify(this.file, this.editor.value);
+      const text = this.editor.value;
+      this.lastSaved = text;
+      await this.app.vault.process(this.file, () => text);
     }
   }
 }
@@ -119,15 +120,10 @@ class HtmlFileView extends FileView {
 module.exports = class HtmlReadEditPlugin extends Plugin {
   async onload() {
     await this.loadSettings();
-    this.applyEmbedHeight();
     this.addSettingTab(new HtmlReadEditSettingTab(this.app, this));
 
     if (this.settings.viewMode === 'custom') this.setupCustomMode();
     else this.setupNoteMode();
-  }
-
-  onunload() {
-    document.body.style.removeProperty('--html-read-edit-embed-height');
   }
 
   async loadSettings() {
@@ -137,8 +133,11 @@ module.exports = class HtmlReadEditPlugin extends Plugin {
     await this.saveData(this.settings);
   }
 
-  applyEmbedHeight() {
-    document.body.style.setProperty('--html-read-edit-embed-height', this.settings.embedHeight + 'px');
+  // Embedded pages take their height from the settings.
+  createEmbedFrame(parent) {
+    const frame = this.createFrame(parent, 'html-read-edit-embed');
+    frame.setCssProps({ '--html-read-edit-embed-height': this.settings.embedHeight + 'px' });
+    return frame;
   }
 
   sandbox() {
@@ -178,7 +177,7 @@ module.exports = class HtmlReadEditPlugin extends Plugin {
       el.empty();
       if (info.lineStart !== 0) return;     // the first section shows the whole page, the rest stay empty
       const embedded = !!el.closest('.markdown-embed');
-      const frame = this.createFrame(el, embedded ? 'html-read-edit-embed' : 'html-read-edit-page-frame');
+      const frame = embedded ? this.createEmbedFrame(el) : this.createFrame(el, 'html-read-edit-page-frame');
       frame.srcdoc = withBase(info.text, baseFor(this.app, ctx.sourcePath));   // info.text is the whole file
       if (!embedded) {
         window.setTimeout(() => {
@@ -245,7 +244,7 @@ module.exports = class HtmlReadEditPlugin extends Plugin {
         const html = await this.app.vault.cachedRead(file);
         embed.empty();
         embed.removeClass('is-unresolved');
-        const frame = this.createFrame(embed, 'html-read-edit-embed');
+        const frame = this.createEmbedFrame(embed);
         frame.srcdoc = withBase(html, baseFor(this.app, file.path));
       });
     });
@@ -298,7 +297,7 @@ class HtmlReadEditSettingTab extends PluginSettingTab {
 
     new Setting(containerEl)
       .setName('Embed height')
-      .setDesc('Height in pixels of a page embedded in a note with ![[file.html]].')
+      .setDesc('Height in pixels of a page embedded in a note with ![[file.html]]. Reopen notes to apply.')
       .addText((t) => t
         .setPlaceholder(String(DEFAULT_SETTINGS.embedHeight))
         .setValue(String(s.embedHeight))
@@ -307,7 +306,6 @@ class HtmlReadEditSettingTab extends PluginSettingTab {
           if (!Number.isFinite(n) || n < 100 || n > 5000) return;
           s.embedHeight = n;
           await this.plugin.saveSettings();
-          this.plugin.applyEmbedHeight();
         }));
   }
 }
