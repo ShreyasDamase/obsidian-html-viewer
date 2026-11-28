@@ -1,0 +1,9 @@
+.html-viewer-view.view-content { padding: 0; overflow: hidden; display: flex; flex-direction: column; }
+.html-viewer-frame { flex: 1 1 auto; width: 100%; height: 100%; border: 0; background: #fff; display: block; }
+.html-viewer-source {
+  flex: 1 1 auto; width: 100%; height: 100%; resize: none; border: 0; outline: none; box-shadow: none;
+  padding: 16px 24px; border-radius: 0;
+  font-family: var(--font-monospace); font-size: var(--code-size, 13px); line-height: 1.5; tab-size: 2;
+  background: var(--background-primary); color: var(--text-normal); white-space: pre; overflow: auto;
+}
+.html-viewer-embed { width: 100%; height: 600px; border: 1px solid var(--background-modifier-border); background: #fff; display: block; }
