@@ -1,7 +1,7 @@
 {
   "id": "html-read-edit",
   "name": "HTML Read and Edit",
-  "version": "0.2.3",
+  "version": "0.2.4",
   "minAppVersion": "1.4.0",
   "description": "Open .html and .htm files in your vault: read the rendered page, edit the code, and embed pages in notes with ![[file.html]].",
   "author": "Shreyas Damase",

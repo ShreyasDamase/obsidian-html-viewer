@@ -31,6 +31,14 @@ Obsidian hides `.html` files. But HTML is where a lot of rich content lives: dra
 
 ![Reading view shows the rendered page, Editing view shows the HTML code](docs/preview.png)
 
+## 🎮 Interactive pages just work
+
+![An interactive differential-drive robot simulator running inside an Obsidian note](docs/interactive.png)
+
+<p align="center"><i>A differential-drive robot simulator (canvas + JavaScript) running live in the vault. Drag the sliders and the robot drives. No browser, no server.</i></p>
+
+Sliders, buttons, canvas animations, charts: if it runs in a browser, it runs in your note.
+
 ## ⚙️ How it works
 
 ![How HTML Read and Edit works](docs/how-it-works.png)
@@ -66,7 +74,7 @@ Obsidian hides `.html` files. But HTML is where a lot of rich content lives: dra
 - Engineering drawings and diagrams made with SVG
 - Charts and dashboards (Chart.js, D3, Plotly) next to the notes that explain them
 - Saved web pages and exported reports
-- Small interactive tools: calculators, converters, checklists
+- Small interactive tools: calculators, converters, checklists, simulators
 
 ## 🔒 Security, network use and privacy
 
