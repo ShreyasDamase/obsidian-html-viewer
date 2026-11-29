@@ -6,7 +6,7 @@
  *              shows the code in Obsidian's editor (Source mode).
  *  - "custom": a dedicated HTML tab. Preview shows the page, the pencil button switches
  *              to a plain code box that saves as you type.
- * In both, ![[file.html]] inside a note shows the page inline.
+ * In both, ![[file.html]] inside a note shows the page inline, and so does a ```html-preview code block.
  */
 const { Plugin, PluginSettingTab, Setting, MarkdownView, FileView, Notice, setIcon } = require('obsidian');
 
@@ -40,6 +40,18 @@ function withBase(html, base) {
   let inject = ANCHOR_FIX;
   if (base && !/<base\s/i.test(html)) inject = '<base href="' + base + '">' + inject;
   return /<head[^>]*>/i.test(html) ? html.replace(/<head[^>]*>/i, (m) => m + inject) : inject + html;
+}
+
+// Going from Editing back to Reading view, Obsidian scrolls to the line you were on in the code.
+// The page is one frame at the top and every later line sits below it, so that scroll lands past
+// the page and the view shows empty space. Never let the Reading view scroll past the page's bottom.
+function keepPageInView(view) {
+  if (!view.hasClass('html-read-edit-page')) return;
+  const frame = view.querySelector('.html-read-edit-page-frame');
+  if (!frame) { if (view.scrollTop > 0) view.scrollTop = 0; return; }
+  const bottom = frame.getBoundingClientRect().bottom - view.getBoundingClientRect().top + view.scrollTop;
+  const max = Math.max(0, Math.ceil(bottom - view.clientHeight));
+  if (view.scrollTop > max) view.scrollTop = max;
 }
 
 
@@ -130,6 +142,12 @@ module.exports = class HtmlReadEditPlugin extends Plugin {
     await this.loadSettings();
     this.addSettingTab(new HtmlReadEditSettingTab(this.app, this));
 
+    // A ```html-preview code block in a note shows its code as a page. Plain ```html blocks stay code.
+    this.registerMarkdownCodeBlockProcessor('html-preview', (source, el, ctx) => {
+      const frame = this.createEmbedFrame(el);
+      frame.srcdoc = withBase(source, baseFor(this.app, ctx.sourcePath));   // relative links: the note's folder
+    });
+
     if (this.settings.viewMode === 'custom') this.setupCustomMode();
     else this.setupNoteMode();
   }
@@ -176,6 +194,7 @@ module.exports = class HtmlReadEditPlugin extends Plugin {
   /* "note" mode: .html files open in Obsidian's note view. */
   setupNoteMode() {
     this.registerHtmlExtensions('markdown');
+    const pageViews = new WeakSet();   // Reading views that already keep their page in view
 
     // Reading view (and ![[file.html]] embeds): replace the markdown rendering with the real page.
     this.registerMarkdownPostProcessor((el, ctx) => {
@@ -190,10 +209,27 @@ module.exports = class HtmlReadEditPlugin extends Plugin {
       if (!embedded) {
         window.setTimeout(() => {
           const view = el.closest('.markdown-preview-view');
-          if (view) view.addClass('html-read-edit-page');
+          if (!view) return;
+          view.addClass('html-read-edit-page');
+          if (pageViews.has(view)) return;
+          pageViews.add(view);
+          this.registerDomEvent(view, 'scroll', () => keepPageInView(view));
         }, 0);
       }
     });
+
+    // A tab reuses its Reading view for the next file: a note opened after an .html file
+    // must get its normal layout back.
+    const resetNoteViews = () => {
+      this.app.workspace.getLeavesOfType('markdown').forEach((leaf) => {
+        const view = leaf.view;
+        if (!(view instanceof MarkdownView) || !view.file || isHtml(view.file.path)) return;
+        const preview = view.previewMode.containerEl.querySelector(':scope > .markdown-preview-view');
+        if (preview) preview.removeClass('html-read-edit-page');
+      });
+    };
+    this.registerEvent(this.app.workspace.on('file-open', resetNoteViews));
+    this.registerEvent(this.app.workspace.on('layout-change', resetNoteViews));
 
     // Open .html files in the chosen view; Editing always shows the raw code (Source mode).
     this.registerEvent(this.app.workspace.on('file-open', (file) => {
@@ -305,7 +341,7 @@ class HtmlReadEditSettingTab extends PluginSettingTab {
 
     new Setting(containerEl)
       .setName('Embed height')
-      .setDesc('Height in pixels of a page embedded in a note with ![[file.html]]. Reopen notes to apply.')
+      .setDesc('Height in pixels of a page shown in a note with ![[file.html]] or an html-preview code block. Reopen notes to apply.')
       .addText((t) => t
         .setPlaceholder(String(DEFAULT_SETTINGS.embedHeight))
         .setValue(String(s.embedHeight))
